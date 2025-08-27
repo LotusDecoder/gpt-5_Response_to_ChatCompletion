@@ -1,0 +1,20 @@
+services:
+  app:
+    container_name: gpt-5_Response_to_ChatCompletion
+    build:
+      context: .
+      tags:
+        - "v1"
+    command: ./start.sh
+    ports:
+      - "127.0.0.1:8121:8000"
+    volumes:
+      - ./:/workspace
+      - vscode-server:/root/.cursor-server
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Shanghai
+
+volumes:
+  vscode-server:
